@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c30"><title>决斗手记 · 年度总结拼贴工作台</title><link rel="stylesheet" href="style.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c30"><title>决斗手记 · 年度总结拼贴工作台</title><link rel="stylesheet" href="style.css?v=2"></head>
 <body>
 <header class="top"><div class="topInner"><a class="brand" href="#" aria-label="决斗手记首页"><span class="brandIcon" aria-hidden="true"><i></i><b>✦</b></span><span>决斗手记<small>DUEL JOURNAL</small></span></a><nav><button class="active" id="workspaceNav">拼贴工作台</button><button data-example>成品示例</button></nav><button class="help plain" id="help"><i data-icon="help"></i>使用说明</button></div></header>
 <main>
 <section class="hero"><div class="heroDecor" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><span class="star s1">✧</span><span class="star s2">✦</span><span class="star s3">✧</span><div class="fan"><img src="assets/hero-1.jpg" alt=""><img src="assets/hero-2.jpg" alt=""><img src="assets/hero-3.jpg" alt=""></div></div>
 <div class="heroText"><div class="eyebrow"><span></span> OCG / MASTER DUEL</div><h1><em>2026</em> 年度决斗手记</h1><p>把这一年的牌组、心头好与名场面，放进你的专属总结表。</p></div></section>
 <div class="layout">
-<section class="panel boardpanel"><div class="panelhead"><div class="sectionTitle"><i data-icon="grid"></i><h2>拼贴画布</h2></div><div class="actions"><button class="secondary" id="preview"><i data-icon="eye"></i>预览</button><button class="primary" id="export"><i data-icon="download"></i>导出 PNG</button></div></div>
-<div class="boardmeta"><span><i data-icon="layers"></i> 已填 <strong id="count">0</strong><span class="muted"> / 20 格</span></span><span id="saved"><i data-icon="cloud"></i> 本地草稿</span></div>
-<div class="paperArea"><div class="paper"><div class="paperTitle">2026年度個人OCG/MD總結</div><div id="grid"></div></div></div>
+<section class="panel boardpanel"><div class="panelhead"><div class="sectionTitle"><i data-icon="grid"></i><h2>拼贴画布</h2></div><div class="actions"><button class="secondary" id="settings"><i data-icon="settings"></i>表格设置</button><button class="secondary" id="preview"><i data-icon="eye"></i>预览</button><button class="primary" id="export"><i data-icon="download"></i>导出 PNG</button></div></div>
+<div class="boardmeta"><span><i data-icon="layers"></i> 已填 <strong id="count">0</strong><span class="muted"> / <span id="total">20</span> 格</span></span><span id="saved"><i data-icon="cloud"></i> 本地草稿</span></div>
+<div class="paperArea"><div class="paper"><button type="button" class="paperTitle" id="sheetHeading" title="编辑表格标题">2026年度個人OCG/MD總結</button><div id="grid"></div></div></div>
 </section>
 <aside class="panel library"><div class="panelhead"><div class="sectionTitle"><i data-icon="images"></i><h2>卡图素材库</h2></div></div><div class="libinner"><button id="uploadZone" class="dropzone"><span class="upicon"><i data-icon="upload"></i></span><b>点击或拖入图片</b><small>可多选 · 支持剪贴板粘贴</small></button>
 <div class="tabs" role="tablist" aria-label="素材来源"><button id="sampleTab" role="tab" aria-selected="true">示例卡图</button><button id="userTab" role="tab" aria-selected="false">我的上传 <span id="assetCount">0</span></button></div>
@@ -16,7 +16,21 @@
 </div></main>
 <footer class="site-credit">BY：唔该别泡龙核</footer>
 <input type="file" id="files" accept="image/*" multiple hidden>
+<dialog id="settingsDialog" class="dialog small" aria-labelledby="settingsTitle">
+<form id="sheetForm">
+  <div class="modalhead"><h2 id="settingsTitle">表格设置</h2><button type="button" class="iconbtn" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <div class="settingsFields">
+    <label class="field" for="sheetName">表格标题<input type="text" id="sheetName" placeholder="输入总结表的标题"></label>
+    <label class="field" for="cellCount">格子数量</label>
+    <div class="stepper"><button type="button" class="secondary" id="decrease" aria-label="减少一格">−</button><input type="number" id="cellCount" value="20" min="1" max="20" step="1" required><button type="button" class="secondary" id="increase" aria-label="增加一格">＋</button><span>1–20 格</span></div>
+    <p class="fieldHint">减少格数会收起末尾的项目，调回后可继续编辑。</p>
+  </div>
+  <div class="dialogfoot"><button type="button" class="secondary" data-close>取消</button><button type="submit" class="primary">应用设置</button></div>
+</form></dialog>
 <dialog id="viewer" class="dialog viewer"><div class="modalhead"><h2 id="viewerTitle">成品预览</h2><button class="iconbtn" data-close aria-label="关闭"><i data-icon="close"></i></button></div><div class="viewbody"><img id="viewImg" alt="年度总结表预览"></div><div class="dialogfoot"><button class="secondary" data-close>关闭</button><button class="primary" id="viewExport"><i data-icon="download"></i>导出 PNG</button></div></dialog>
-<dialog id="instructions" class="dialog small"><div class="modalhead"><h2>使用说明</h2><button class="iconbtn" data-close aria-label="关闭"><i data-icon="close"></i></button></div><ol class="guide"><li><b>准备卡图</b><p>将图片拖入素材库，或点击上传。也可以直接使用示例卡图。</p></li><li><b>拼贴总结表</b><p>把卡图拖入对应格子，或点击格子打开编辑器。编辑时可以粘贴图片、调整大小和位置，一格可以放多张。</p></li><li><b>保存成品</b><p>点击「导出 PNG」即可保存整张原表。未填满也可以导出，草稿自动保存在当前浏览器中。</p></li></ol></dialog>
-<dialog id="editor" class="dialog editor"><div class="modalhead"><div><small id="editNum"></small><h2 id="editTitle"></h2></div><button class="iconbtn" data-close aria-label="关闭编辑器"><i data-icon="close"></i></button></div><div class="editbody"><div class="stagewrap"><div id="stage" aria-label="格子排版预览"></div><p>拖动卡图调整位置</p><div class="imgtools"><label for="scale">缩放</label><input type="range" id="scale" min="10" max="230" step="1"><button id="front" class="iconbtn" title="移到最前" aria-label="移到最前"><i data-icon="layers"></i></button><button id="remove" class="iconbtn" title="移除卡图" aria-label="移除卡图"><i data-icon="trash"></i></button></div></div><div class="editlib"><button class="secondary wide" id="editUpload"><i data-icon="upload"></i>上传卡图</button><p>也可粘贴图片到当前格子</p><h3>选择素材</h3><div id="editGallery" class="gallery"></div></div></div><div class="dialogfoot"><button class="secondary" id="tidy"><i data-icon="grid"></i>自动排列</button><button class="primary" data-close>完成</button></div></dialog>
-<div id="toast" role="status" aria-live="polite"></div><script src="app.js"></script></body></html>
+<dialog id="instructions" class="dialog small"><div class="modalhead"><h2>使用说明</h2><button class="iconbtn" data-close aria-label="关闭"><i data-icon="close"></i></button></div><ol class="guide"><li><b>准备卡图</b><p>在「表格设置」中修改总标题和格数，再上传自己的图片或使用示例卡图。</p></li><li><b>拼贴总结表</b><p>点击格子即可编辑项目标题、填写文字。可以只写文字，也可以放入多张卡图，拖动或缩放排版。</p></li><li><b>保存成品</b><p>点击「导出 PNG」即可保存整张原表。未填满也可以导出，草稿自动保存在当前浏览器中。</p></li></ol></dialog>
+<dialog id="editor" class="dialog editor"><div class="modalhead"><div><small id="editNum"></small><h2 id="editTitle">编辑项目</h2></div><button class="iconbtn" data-close aria-label="关闭编辑器"><i data-icon="close"></i></button></div><div class="editbody"><div class="editFields">
+<label class="field" for="itemName">项目标题<input type="text" id="itemName" placeholder="输入项目标题"></label>
+<label class="field" for="itemNote">格内文字<textarea id="itemNote" rows="2" placeholder="写下你的回答，也可以搭配卡图"></textarea></label>
+</div><div class="stagewrap"><div id="stage" aria-label="格子排版预览"></div><p>拖动卡图调整位置</p><div class="imgtools"><label for="scale">缩放</label><input type="range" id="scale" min="10" max="230" step="1"><button id="front" class="iconbtn" title="移到最前" aria-label="移到最前"><i data-icon="layers"></i></button><button id="remove" class="iconbtn" title="移除卡图" aria-label="移除卡图"><i data-icon="trash"></i></button></div></div><div class="editlib"><button class="secondary wide" id="editUpload"><i data-icon="upload"></i>上传卡图</button><p>也可粘贴图片到当前格子</p><h3>选择素材</h3><div id="editGallery" class="gallery"></div></div></div><div class="dialogfoot"><button class="secondary" id="tidy"><i data-icon="grid"></i>自动排列</button><button class="primary" data-close>完成</button></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div><script src="app.js?v=2"></script></body></html>
