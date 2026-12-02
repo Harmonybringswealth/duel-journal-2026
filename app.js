@@ -2,12 +2,12 @@
 const $ = id => document.getElementById(id);
 const asset = name => (window.embeddedAssets || {})[name] || 'assets/' + name;
 const defaultTitles = [
- '年初玩的牌組','年底玩的牌組','最常玩的牌組','最喜歡的今年新卡','最喜歡的頻道',
- '主觀最有潛力的卡','正在等降價的卡','最想放寬限制的卡','最想禁止的卡','最不想遇上的卡',
- '今年卡圖最美的卡','卡包開出最貴的卡','買過最貴的卡','買了但沒用到的卡','想買但沒買的卡',
- '組過最奇葩的牌組','組過最強的牌組','強度最噁心的牌組','主觀最討厭的牌組','最希望強化的牌組'
+ '年初玩的牌组','年底玩的牌组','最常玩的牌组','最喜欢的今年新卡','最喜欢的频道',
+ '主观最有潜力的卡','正在等降价的卡','最想放宽限制的卡','最想禁止的卡','最不想遇上的卡',
+ '今年卡图最美的卡','卡包开出最贵的卡','买过最贵的卡','买了但没用到的卡','想买但没买的卡',
+ '组过最奇葩的牌组','组过最强的牌组','强度最恶心的牌组','主观最讨厌的牌组','最希望强化的牌组'
 ];
-const defaultSheetTitle = '2026年度個人OCG/MD總結';
+const defaultSheetTitle = '2026年度个人OCG/MD总结';
 const maxCells = defaultTitles.length;
 const blankParams = new URLSearchParams(location.hash.slice(1));
 const blankId = blankParams.get('blank') || '';
@@ -126,6 +126,11 @@ $('itemNote').oninput = () => { notes[selected] = $('itemNote').value; drawBoard
 
 const presets = [
  {name:'决斗手记', title:defaultSheetTitle, labels:defaultTitles},
+ {name:'年终总结', title:'我的 2026 年度总结', labels:[
+  '年度关键词','最难忘的一件事','最想重来的一天','今年最大的变化','最满意的决定',
+  '最想感谢的人','今年学会的事','最骄傲的坚持','最难熬的时刻','最治愈的瞬间',
+  '年度最爱单曲','年度最爱影视','年度最爱游戏','待得最多的地方','最值得的一笔花费',
+  '最想再去一次的地方','最舍不得删的照片','最想分享的一句话','今年最大的遗憾','想对明年的自己说']},
  {name:'最喜欢的歌', title:'我的年度心动歌单', labels:[
   '年度最爱单曲','循环最多的歌','最惊喜的新歌','最爱的老歌','最爱的电影配乐',
   '最喜欢的前奏','最喜欢的副歌','最喜欢的歌词','最爱的现场版本','最喜欢的翻唱',

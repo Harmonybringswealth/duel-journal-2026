@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c30"><title>决斗手记 · 年度总结拼贴工作台</title><link rel="stylesheet" href="style.css?v=3"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c30"><title>决斗手记 · 年度总结拼贴工作台</title><link rel="stylesheet" href="style.css?v=4"></head>
 <body>
 <header class="top"><div class="topInner"><a class="brand" href="#" aria-label="决斗手记首页"><span class="brandIcon" aria-hidden="true"><i></i><b>✦</b></span><span>决斗手记<small>DUEL JOURNAL</small></span></a><nav><button class="active" id="workspaceNav">拼贴工作台</button><button data-example>成品示例</button></nav><button class="help plain" id="help"><i data-icon="help"></i>使用说明</button></div></header>
 <main>
@@ -8,7 +8,7 @@
 <div class="layout">
 <section class="panel boardpanel"><div class="panelhead"><div class="sectionTitle"><i data-icon="grid"></i><h2>拼贴画布</h2></div><div class="actions"><button class="secondary" id="settings"><i data-icon="settings"></i>表格设置</button><button class="secondary" id="preview"><i data-icon="eye"></i>预览</button><button class="primary" id="export"><i data-icon="download"></i>导出 PNG</button></div></div>
 <div class="boardmeta"><span><i data-icon="layers"></i> 已填 <strong id="count">0</strong><span class="muted"> / <span id="total">20</span> 格</span></span><div class="sheetTools"><button type="button" class="textButton" id="bulkEdit"><i data-icon="layers"></i>批量编辑与模板</button><button type="button" class="textButton" id="newBlank"><i data-icon="blank"></i>生成空白表格</button><button type="button" class="textButton" id="resetSheet" disabled><i data-icon="reset"></i>恢复初始状态</button><button type="button" class="textButton undoButton" id="undoReset" hidden>撤销重置</button></div><span id="saved"><i data-icon="cloud"></i> 本地草稿</span></div>
-<div class="paperArea"><div class="paper"><button type="button" class="paperTitle" id="sheetHeading" title="编辑表格标题">2026年度個人OCG/MD總結</button><div id="grid"></div></div></div>
+<div class="paperArea"><div class="paper"><button type="button" class="paperTitle" id="sheetHeading" title="编辑表格标题">2026年度个人OCG/MD总结</button><div id="grid"></div></div></div>
 </section>
 <aside class="panel library"><div class="panelhead"><div class="sectionTitle"><i data-icon="images"></i><h2>卡图素材库</h2></div></div><div class="libinner"><button id="uploadZone" class="dropzone"><span class="upicon"><i data-icon="upload"></i></span><b>点击或拖入图片</b><small>可多选 · 支持剪贴板粘贴</small></button>
 <div class="tabs" role="tablist" aria-label="素材来源"><button id="sampleTab" role="tab" aria-selected="true">示例卡图</button><button id="userTab" role="tab" aria-selected="false">我的上传 <span id="assetCount">0</span></button></div>
@@ -49,4 +49,4 @@
 <label class="field" for="itemName">项目标题<input type="text" id="itemName" placeholder="输入项目标题"></label>
 <label class="field" for="itemNote">格内文字<textarea id="itemNote" rows="2" placeholder="写下你的回答，也可以搭配卡图"></textarea></label>
 </div><div class="stagewrap"><div id="stage" aria-label="格子排版预览"></div><p>拖动卡图移动，拖动四角旋转</p><div class="imgtools"><label for="scale">缩放</label><input type="range" id="scale" min="10" max="230" step="1"><label for="rotation">角度</label><span class="angleControl"><input id="rotation" type="number" min="0" max="360" step="1" aria-label="旋转角度">°</span><button id="front" class="iconbtn" title="移到最前" aria-label="移到最前"><i data-icon="layers"></i></button><button id="remove" class="iconbtn" title="移除卡图" aria-label="移除卡图"><i data-icon="trash"></i></button></div></div><div class="editlib"><button class="secondary wide" id="editUpload"><i data-icon="upload"></i>上传卡图</button><p>也可粘贴图片到当前格子</p><h3>选择素材</h3><div id="editGallery" class="gallery"></div></div></div><div class="dialogfoot"><button class="secondary" id="tidy"><i data-icon="grid"></i>自动排列</button><button class="primary" data-close>完成</button></div></dialog>
-<div id="toast" role="status" aria-live="polite"></div><script src="app.js?v=3"></script></body></html>
+<div id="toast" role="status" aria-live="polite"></div><script src="app.js?v=4"></script></body></html>
