@@ -194,7 +194,9 @@ $('bulkForm').onsubmit=e=>{
 const icons = {blank:'<path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M8 13h8m-4-4v8"/>',reset:'<path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/>',settings:'<path d="M3 7h6m4 0h8M3 17h9m4 0h5"/><circle cx="11" cy="7" r="2"/><circle cx="14" cy="17" r="2"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .6c0 1.8-2.5 2.1-2.5 4M12 17h.01"/>',grid:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 10h18M10 10v11"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',layers:'<path d="m12 3 10 5-10 5L2 8l10-5Zm-9 10 9 5 9-5M3 17l9 5 9-5"/>',cloud:'<path d="M6 18a5 5 0 0 1-1-9 7 7 0 0 1 13-1 5 5 0 0 1 1 10"/><path d="m8 15 3 3 5-6"/>',images:'<rect x="6" y="3" width="15" height="15" rx="2"/><path d="m7 15 5-5 3 3 2-2 4 4M3 7v13a1 1 0 0 0 1 1h13"/><circle cx="16" cy="7" r="1"/>',upload:'<path d="M12 16V3m-5 5 5-5 5 5M3 16v4h18v-4"/>',plus:'<path d="M12 5v14M5 12h14"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',trash:'<path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>'};
 function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+'</svg>'}
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
-const samples = [[168,243],[168,247],[167,243],[170,246],[171,247],[165,242],[160,233],[150,226],[161,235]].map(([w,h],i)=>({id:'s'+i,src:asset('card-'+i+'.png'),name:'示例卡图 '+(i+1),w,h}));
+const sampleCards = [[168,243,'card-0.png'],[168,247,'card-1.png'],[167,243,'card-2.png'],[170,246,'card-3.png'],[171,247,'card-4.png'],[165,242,'card-5.png'],null,[150,226,'card-7.png'],[161,235,'card-8.png']];
+// A null slot keeps every remaining sample's id stable, so saved drafts still point at the same art.
+const samples = sampleCards.reduce((list,card,i)=>{if(!card)return list;const [w,h,file]=card;list.push({id:'s'+i,src:asset(file),name:'示例卡图 '+(list.length+1),w,h});return list;},[]);
 let uploads=[], cells=titles.map(()=>[]), selected=0, piece=-1, tab='sample', pickerTarget=null, db=null;
 let noticeTimer, resetBackup = null, importGeneration = 0;
 function toast(message){
@@ -322,6 +324,7 @@ async function init(){
    if(Array.isArray(settings.notes))notes=defaultTitles.map((_,i)=>typeof settings.notes[i]==='string'?settings.notes[i]:'');
   }
   if(draft||settings)$('saved').innerHTML=icon('cloud')+' 已保存到本机';
+  cells=cells.map(list=>list.filter(p=>byId(p.id)));
  }catch{$('saved').textContent='当前草稿仅在本页保留'}
  drawBoard();drawLibrary();$('resetSheet').disabled=false;
 }
